@@ -1,0 +1,127 @@
+% !TeX TS-program = xelatex
+% English sample resume. Every name, school, employer, number and link below
+% was invented for this template: replace the content, keep the commands.
+% Layout knobs are documented in AGENTS.md.
+
+\documentclass[lang=en]{resumebi}
+
+\ResumeName{Yichen Zhou}
+
+% Optional photo support (see the commented block below).
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\usepackage{xcolor}         % Core color package (must come first)
+\usepackage{colortbl}       % Table coloring (works with xcolor)
+\definecolor{linkblue}{RGB}{56,95,135}     % Muted blue for links / citations
+\definecolor{goodred}{RGB}{180,70,70}      % Muted red for key numbers
+
+\begin{document}
+
+% Body text: Libertine runs narrow, so a 10pt body still leaves room to breathe.
+\fontsize{10.4}{12.8}\selectfont
+
+\ResumeContacts{
+  (+86) 138-0000-0000,
+  \ResumeUrl{mailto:yichen.zhou@example.com}{yichen.zhou@example.com},
+  \ResumeUrl{https://example.com}{example.com},
+  \ResumeUrl{https://github.com/example}{github.com/example}
+}
+
+% Uncomment the block below to insert a photo. A photo is not recommended
+% by default, since it is not the point of a resume. If the default layout
+% does not fit your needs, resize the image or overlay it on the PDF later.
+% \begin{tikzpicture}[remember picture, overlay]
+%   \node [anchor=north east] at ([xshift=-1cm, yshift=0cm]current page.north east)
+%      {\includegraphics[width=1.8cm]{static/photos/photo.jpg}};
+% \end{tikzpicture}
+
+\ResumeTitle
+
+\begin{center}
+  \textbf{LLM Algorithms / Inference Systems / Post-Training}
+\end{center}
+
+\section{Education}
+\ResumeItem
+[Example Institute of Technology | M.Sc.]
+{Example Institute of Technology}
+[\textnormal{ M.Sc., Computer Science}]
+[Sep. 2023 -- Jun. 2025]
+
+\textbf{GPA: 3.9/4.0 (QS Top 50)}. Thesis on speculative decoding; teaching assistant for the machine learning systems course for two semesters.
+
+\ResumeItem
+[Example University | B.Eng.]
+{Example University (Project 985 / Double First-Class)}
+[\textnormal{ B.Eng., Software Engineering}]
+[Sep. 2019 -- Jun. 2023]
+
+\textbf{GPA: 3.7/4.0}. Coursework in operating systems, algorithms and compilers; two years on the ICPC training team.
+
+\section{Research}
+
+\ResumeItem{Budgeted Speculative Decoding with Adaptive Draft Trees}
+[]
+[]
+
+{\small \textit{Yichen Zhou$^{*}$, Yuchen Zhao$^{*}$, Mei Wang, Kai Xu$^{\dagger}$}\hfill \textbf{NeurIPS 2024 (CCF-A)}\par}
+
+\begin{itemize}
+  \item \textbf{Method.} Grew the draft tree under a fixed token budget: a 60M-parameter predictor scores each branch's acceptance probability, so budget concentrates on the branches that survive verification. Plugs into any draft model, with no retraining of the target.
+  \item \textbf{Results.} \textcolor{goodred}{2.3$\times$} decoding speedup on Llama-3-70B with outputs identical to greedy decoding on MT-Bench and GSM8K, and \textcolor{goodred}{18\%} longer accepted sequences than fixed-tree baselines under the same budget.
+\end{itemize}
+
+\section{Internship Experience}
+
+\ResumeItem{Example Cloud}
+[ AI Platform | LLM Inference Intern]
+[Jul. 2024 -- Dec. 2024]
+
+\begin{itemize}
+
+  \item \textbf{Batching.} The serving gateway admitted one request per replica at a time, so long prefills blocked every decode step. Implemented \textbf{chunked prefill and continuous batching} with priority preemption: p99 TTFT fell from \textcolor{goodred}{1.8\,s} to \textcolor{goodred}{420\,ms} at 3.1k req/s, and GPU utilisation rose from 47\% to 78\%.
+  \item \textbf{Caching.} Added \textbf{prefix caching} keyed by the system-prompt hash; a 61\% hit rate on chat traffic cut prefill FLOPs by \textcolor{goodred}{38\%} and let the same cluster serve \textcolor{goodred}{1.7$\times$} more tokens.
+  \item \textbf{Reliability.} Built a shadow-traffic replay harness that diffs logits against the previous engine down to $10^{-3}$; it caught three sampling-mask regressions before rollout and now runs on every engine release.
+\end{itemize}
+
+\ResumeItem{Example Search}
+[ Ranking | LLM Fine-tuning Intern]
+[May 2023 -- Aug. 2023]
+
+\begin{itemize}
+  \item Fine-tuned a 7B model with \textbf{LoRA + DPO} on 120k preference pairs; the internal pairwise win rate rose \textcolor{goodred}{7.4 points}, and a distilled 1.5B student kept 96\% of the gain at a fifth of the serving cost.
+  \item Built the data flywheel: deduplication, PII scrubbing and n-gram decontamination before training, which removed 4.2\% leaked evaluation items and 11\% near-duplicate pairs.
+\end{itemize}
+
+\section{Projects}
+
+\ResumeItem{KV-Cache Compressor for vLLM}
+[ Personal Project]
+[Mar. 2023 -- Present]
+
+\begin{itemize}
+  \item Wrote int4 group-wise quantisation and an attention-sink eviction policy for the paged KV cache as a vLLM plugin: \textcolor{goodred}{3.4$\times$} memory reduction at 32k context with under 1\% degradation on LongBench.
+  \item Tuned the dequantisation kernel to \textcolor{goodred}{78\%} of HBM bandwidth, which turned the memory saving into \textcolor{goodred}{6\%} higher throughput on a 70B model instead of slowing decoding down.
+\end{itemize}
+
+\ResumeItem{\ResumeUrl{https://github.com/example/jsonschema-fsm}{JSON-Schema Constrained Decoding}}
+[ Side Project]
+[Jun. 2022 -- Feb. 2023]
+
+\begin{itemize}
+  \item Compiled JSON Schema into a per-token FSM mask (refs, oneOf, enums) and plugged it into an OpenAI-compatible server: 100\% schema-valid output over 50k samples, \textcolor{goodred}{8\%} slower than unconstrained decoding.
+\end{itemize}
+
+\vspace{-5pt}
+\section[Technical Skills]{Technical Skills\protect\footnote{Tools used once or twice are greyed out; ask if you need any of them.}}
+\begin{itemize}
+  \item \textbf{Languages}: Python, C++/CUDA, SQL; \GrayText{Go, Rust}.
+  \item \textbf{Training}: PyTorch, DeepSpeed ZeRO, FSDP, Megatron-LM, Ray, Triton, FlashAttention.
+  \item \textbf{Inference}: vLLM, SGLang, TensorRT-LLM, paged KV cache, speculative and constrained decoding.
+  \item \textbf{Post-training}: SFT, DPO and GRPO with verl and TRL; preference data curation and eval design.
+  \item \textbf{Tooling}: Docker, Kubernetes, Slurm, W\&B, Git; writes the design doc before the code.
+  \item \textbf{Awards}: ICPC Asia regional silver medal (2021), best undergraduate thesis of the school (2023).
+\end{itemize}
+
+\end{document}
