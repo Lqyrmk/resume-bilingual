@@ -1,0 +1,44 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build both languages
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: |
+            resume-en.tex
+            resume-zh.tex
+          latexmk_use_xelatex: true
+
+      - name: Pack per-language zips for Overleaf
+        run: |
+          set -eu
+          for lang in en zh; do
+            dir="pkg-$lang"
+            mkdir -p "$dir"
+            cp resumebi.cls latexmkrc "$dir/"
+            cp "resume-$lang.tex" "$dir/main.tex"
+            cp "resume-$lang.pdf" "$dir/main.pdf"
+            (cd "$dir" && zip -r "../resume-$lang.zip" .)
+          done
+          ls -l resume-*.zip
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            resume-en.zip
+            resume-zh.zip
+          generate_release_notes: true

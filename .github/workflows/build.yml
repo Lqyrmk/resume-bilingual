@@ -1,0 +1,37 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: resume-${{ matrix.lang }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [en, zh]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: resume-${{ matrix.lang }}.tex
+          latexmk_use_xelatex: true
+          # ctex + libertine come with the full TeX Live scheme this image ships.
+
+      - name: Check the result is still a single page
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          pages=$(pdfinfo resume-${{ matrix.lang }}.pdf | awk '/^Pages:/ {print $2}')
+          echo "resume-${{ matrix.lang }}.pdf has $pages page(s)"
+          test "$pages" = "1"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resume-${{ matrix.lang }}
+          path: resume-${{ matrix.lang }}.pdf
