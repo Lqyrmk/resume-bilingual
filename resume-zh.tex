@@ -1,0 +1,125 @@
+% !TeX TS-program = xelatex
+% 中文示例简历。文中的人名、学校、公司、论文、账号与数字均为模板虚构内容，
+% 只用于展示版式，请替换为你自己的经历，命令保持不变。版式参数见 AGENTS.md。
+
+\documentclass[lang=zh]{resumebi}
+
+\ResumeName{周亦辰}
+
+% 如果想插入照片，请使用以下两个库。
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\usepackage{xcolor}         % 颜色核心包（必须第一个）
+\usepackage{colortbl}       % 表格着色（配合xcolor）
+\definecolor{linkblue}{RGB}{56,95,135}     % 文献引用 \cite 浅雾霾蓝
+\definecolor{goodred}{RGB}{180,70,70}     % 莫兰迪浅红
+
+\begin{document}
+
+% 正文比英文版略大，兼顾中文可读性与单页密度。
+\fontsize{10.2}{12.4}\selectfont
+
+\ResumeContacts{
+  (+86) 138-0000-0000,
+  \ResumeUrl{mailto:yichen.zhou@example.com}{yichen.zhou@example.com},
+  \ResumeUrl{https://example.com}{example.com},
+  \ResumeUrl{https://github.com/example}{github.com/example}
+  % 求职意向：\textbf{大模型算法/推理系统/后训练}
+}
+
+% 照片默认启用：static/photos/sample.png 是上游模板的模糊占位图，换成自己的照片只需
+% 放一张图到 static/photos/ 并改下面的文件名（该目录除示例图外不进版本库）。
+% 照片用 tikz 叠加在页面右上角，不参与正文排版，也就不会影响单页；想去掉时注释掉这三行。
+% 若尺寸不合适，可调下面的 width，或先渲染 PDF 再用其他工具叠加照片。
+\begin{tikzpicture}[remember picture, overlay]
+  \node [anchor=north east] at ([xshift=-1cm, yshift=0cm]current page.north east)
+     {\includegraphics[width=1.8cm]{static/photos/sample.png}};
+\end{tikzpicture}
+
+\ResumeTitle
+
+
+\section{教育经历}
+\ResumeItem
+[示例理工学院|硕士研究生]
+{示例理工学院（QS 前 50）}
+[\textnormal{计算机科学|} 理学硕士]
+[2023.09—2025.06]
+
+\textbf{GPA: 3.9/4.0}。硕士论文研究投机解码（speculative decoding）；担任机器学习系统课程助教两个学期。
+
+\ResumeItem
+[示例大学|本科生]
+{示例大学（985工程/双一流）}
+[\textnormal{软件工程|} 工学学士]
+[2019.09—2023.06]
+
+\textbf{GPA: 3.7/4.0}。主修操作系统、算法与编译原理；在校 ICPC 集训队两年。
+
+\section{科研经历}
+
+\ResumeItem{Budgeted Speculative Decoding with Adaptive Draft Trees}
+[第一作者]
+[]
+
+{\small \textit{\textbf{Yichen Zhou$^{*}$}, Yuchen Zhao$^{*}$, Mei Wang, Kai Xu$^{\dagger}$}\hfill \textbf{NeurIPS 2024 (CCF-A)}\par}
+
+\begin{itemize}
+  \item 在固定 token 预算下生长 draft tree：用 60M 参数的小模型估计每个分支的接受概率，把预算集中到更可能通过验证的分支上，避免在大分支树上浪费算力；该调度可插拔到任意 draft 模型，目标模型无需重训。
+  \item Llama-3-70B 上解码加速 \color{goodred}2.3 倍\color{black}，MT-Bench 与 GSM8K 上输出与贪心解码完全一致；同等预算下接受序列长度较固定树基线提升 \color{goodred}18\%\color{black}。
+\end{itemize}
+
+\section{实习经历}
+
+\ResumeItem{示例云计算}
+[AI 平台部|大模型推理实习生]
+[2024.07—2024.12]
+
+\begin{itemize}
+
+  \item \textbf{批处理}：推理网关每个副本同一时刻只处理一个请求，长 prefill 会把后续 decode 全部阻塞。实现 \textbf{chunked prefill 与连续批处理}，并为高优请求加入抢占：3.1k req/s 的线上流量下，p99 TTFT 由 \color{goodred}1.8 秒\color{black} 降至 \color{goodred}420 毫秒\color{black}，GPU 利用率由 47\% 提升到 78\%，长上下文请求也不再阻塞其他请求的解码。
+  \item \textbf{前缀缓存}：按 system prompt 哈希做\textbf{前缀缓存}，聊天流量命中率 61\%，prefill 算力下降 \color{goodred}38\%\color{black}，同一集群可多服务 \color{goodred}1.7 倍\color{black} token。
+  \item \textbf{正确性}：搭建影子流量回放框架，把新引擎的 logits 与旧引擎对齐到 $10^{-3}$，覆盖采样参数变更与 tokenizer 升级两类场景；上线前拦下 3 处 sampling mask 回归，现已是每次引擎发布的必跑项。
+\end{itemize}
+
+\ResumeItem{示例搜索}
+[排序组|大模型微调实习生]
+[2023.05—2023.08]
+
+\begin{itemize}
+  \item 用 \textbf{LoRA + DPO} 在 12 万条偏好数据上微调 7B 模型，内部 pairwise 胜率提升 \color{goodred}7.4 个点\color{black}；再蒸馏到 1.5B 学生模型，以五分之一的推理成本保留 96\% 增益。
+  \item 搭建训练数据流水线：去重、PII 清洗与 n-gram 去污染，移除 4.2\% 泄漏的评测样本与 11\% 的近重复数据。
+\end{itemize}
+
+\section{项目经历}
+
+\ResumeItem{面向 vLLM 的 KV-Cache 压缩器}
+[]
+[2023.03—至今]
+
+\begin{itemize}
+  \item 以 vLLM 插件形式实现 paged KV cache 的 int4 分组量化与 attention sink 淘汰策略：32k 上下文下显存占用降低 \color{goodred}3.4 倍\color{black}，LongBench 上精度损失小于 1\%。
+  \item 把反量化 kernel 优化到 HBM 带宽的 \color{goodred}78\%\color{black}，让显存节省真正转化为吞吐：70B 模型解码吞吐提升 \color{goodred}6\%\color{black}，而不是像多数 KV 量化方案那样在长上下文里变慢。
+\end{itemize}
+
+\ResumeItem{\ResumeUrl{https://github.com/example/jsonschema-fsm}{JSON-Schema 约束解码}}
+[]
+[2022.06—2023.02]
+
+\begin{itemize}
+  \item 将 JSON Schema 编译成逐 token 的 FSM 掩码（支持 refs、oneOf、enum），接入 OpenAI 兼容服务：5 万条采样输出 100\% 满足 schema，速度比无约束解码慢 \color{goodred}8\%\color{black}。
+\end{itemize}
+
+\vspace{-5pt}
+\section[技术能力]{技术能力\protect\footnote{与目标岗位关系不大的工具用灰色显示，需要时可以直接问。}}
+\begin{itemize}
+  \item \textbf{编程语言}：Python, C++/CUDA, SQL；\GrayText{Go, Rust}。
+  \item \textbf{训练}：PyTorch, DeepSpeed ZeRO, FSDP, Megatron-LM, Ray, Triton, FlashAttention。
+  \item \textbf{推理}：vLLM, SGLang, TensorRT-LLM, paged KV cache, 投机解码与约束解码。
+  \item \textbf{后训练}：SFT, DPO, GRPO，熟悉 verl、TRL；偏好数据构造与评测设计。
+  \item \textbf{工程}：Docker, Kubernetes, Slurm, W\&B, Git；习惯先写设计文档再动代码。
+  \item \textbf{奖项}：ICPC 亚洲区域赛银牌（2021）、学院优秀本科毕业设计（2023）。
+\end{itemize}
+
+\end{document}
