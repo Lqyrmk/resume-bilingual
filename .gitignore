@@ -1,0 +1,30 @@
+# LaTeX build artefacts. The built PDFs are committed on purpose
+# (resume-en.pdf / resume-zh.pdf), so *.pdf is deliberately not ignored.
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+
+# Photos are personal: they stay out of the repository. The blurred sample is
+# the one exception, so the photo layout can be demonstrated out of the box.
+static/photos/*
+!static/photos/.gitkeep
+!static/photos/sample.png
+
+# Editors and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
