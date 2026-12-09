@@ -105,12 +105,15 @@
   \item Tuned the dequantisation kernel to \textcolor{goodred}{78\%} of HBM bandwidth, which turned the memory saving into \textcolor{goodred}{6\%} higher throughput on a 70B model instead of slowing decoding down.
 \end{itemize}
 
-\ResumeItem{\ResumeUrl{https://github.com/example/jsonschema-fsm}{JSON-Schema Constrained Decoding}}
-[ Side Project]
-[Jun. 2022 -- Feb. 2023]
+\section{Open Source}
+
+\ResumeItem{\ResumeUrl{https://github.com/example/tokenmask}{TokenMask} --- JSON-Schema constrained decoding for OpenAI-compatible servers}
+[ Maintainer]
+[Jun. 2022 -- Present]
 
 \begin{itemize}
   \item Compiled JSON Schema into a per-token FSM mask (refs, oneOf, enums) and plugged it into an OpenAI-compatible server: 100\% schema-valid output over 50k samples, \textcolor{goodred}{8\%} slower than unconstrained decoding.
+  \item Reviewed and merged 26 outside pull requests, added a \textbf{Triton} backend for mask generation, and cut FSM compile time for 1k-token schemas from 12\,s to \textcolor{goodred}{180\,ms}.
 \end{itemize}
 
 \vspace{-5pt}

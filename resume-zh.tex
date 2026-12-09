@@ -103,12 +103,15 @@
   \item 把反量化 kernel 优化到 HBM 带宽的 \color{goodred}78\%\color{black}，让显存节省真正转化为吞吐：70B 模型解码吞吐提升 \color{goodred}6\%\color{black}，而不是像多数 KV 量化方案那样在长上下文里变慢。
 \end{itemize}
 
-\ResumeItem{\ResumeUrl{https://github.com/example/jsonschema-fsm}{JSON-Schema 约束解码}}
-[]
-[2022.06—2023.02]
+\section{开源贡献}
+
+\ResumeItem{\ResumeUrl{https://github.com/example/tokenmask}{TokenMask}——面向 OpenAI 兼容服务的 JSON-Schema 约束解码}
+[维护者]
+[2022.06—至今]
 
 \begin{itemize}
   \item 将 JSON Schema 编译成逐 token 的 FSM 掩码（支持 refs、oneOf、enum），接入 OpenAI 兼容服务：5 万条采样输出 100\% 满足 schema，速度比无约束解码慢 \color{goodred}8\%\color{black}。
+  \item 评审并合并 26 个外部 PR，补上基于 \textbf{Triton} 的掩码生成后端，把 1k token schema 的 FSM 编译时间从 12 秒压到 \color{goodred}180 毫秒\color{black}。
 \end{itemize}
 
 \vspace{-5pt}

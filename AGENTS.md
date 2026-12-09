@@ -42,8 +42,9 @@ pdftoppm -png -singlefile -r 150 resume-zh.pdf preview/resume-zh   # refresh the
 3. **Sample data stays fictional.** The sample persona is called `Yichen Zhou` / `周亦辰`, aims at
    LLM algorithms / inference systems, and only uses `example.com`, `138-0000-0000`,
    `Example Institute of Technology`, `Example University`, `Example Cloud`, `Example Search`,
-   `github.com/example`. Never commit a real name, phone number, e-mail, student ID, employer, or
-   personal photo — `static/photos/*` is git-ignored except the blurred placeholder `sample.png`.
+   `TokenMask`, `github.com/example`. Never commit a real name, phone number, e-mail, student ID,
+   employer, or personal photo — `static/photos/*` is git-ignored except the blurred placeholder
+   `sample.png`.
 4. **Typographic setup happens in a single call per language.** Both `enumitem`'s `\setlist` and
    `ctex`'s `\ctexset` reset every key you omit, so a second call silently reverts `parsep`,
    `afterskip`, `beforeskip`, … to the class defaults. That is why each `lang` branch passes the
